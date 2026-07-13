@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Renter's Census — Home inspections, but for renters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F7F2E8;--deep:#EFE7D6;--card:#FDFBF5;--ink:#1E1B16;--soft:#6E6757;--green:#1D9E75;--greend:#15815F;--amber:#C2853C;--red:#C0492F;--line:#E2D9C6}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.55}
+.wrap{max-width:1060px;margin:0 auto;padding:0 22px}
+.mono{font-family:'JetBrains Mono',monospace}
+
+nav{border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--cream);z-index:50}
+.nav-in{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.14em}
+.logo span{color:var(--green)}
+.nav-links{display:flex;gap:22px;align-items:center;font-size:13.5px;font-weight:500}
+.nav-links a{color:var(--ink);text-decoration:none}
+.nav-links a:hover{color:var(--greend)}
+.btn{display:inline-block;background:var(--ink);color:var(--cream);padding:11px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14.5px;border:none;cursor:pointer;transition:transform .12s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.green{background:var(--greend)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+
+/* hero */
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--greend);margin-bottom:16px}
+h1{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.015em;margin-bottom:18px}
+.hero p{font-size:17px;color:var(--soft);max-width:44ch;margin-bottom:26px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+/* stay score card (hero visual) */
+.score-card{background:var(--ink);color:var(--cream);border-radius:18px;padding:30px 30px 24px;box-shadow:0 18px 44px rgba(30,27,22,.18)}
+.sc-label{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.16em;color:var(--green);margin-bottom:10px}
+.sc-q{font-family:'Fraunces',serif;font-size:21px;font-weight:600;line-height:1.25;margin-bottom:14px}
+.sc-num{font-family:'Fraunces',serif;font-weight:700;font-size:88px;line-height:.9;color:var(--green)}
+.sc-num small{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--cream);opacity:.55;font-weight:400}
+.sc-grades{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.sc-g{background:rgba(247,242,232,.1);border-radius:8px;padding:7px 10px;text-align:center;min-width:58px}
+.sc-g b{font-family:'Fraunces',serif;font-size:17px;display:block}
+.sc-g span{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:.08em;opacity:.65}
+.ga{color:#5FCFA8}.gc{color:#E5B36B}
+.sc-note{font-size:12px;opacity:.65;margin-top:16px}
+
+/* section scaffolding */
+section{padding:64px 0}
+section.alt{background:var(--deep)}
+h2{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(26px,3.6vw,36px);letter-spacing:-.01em;margin-bottom:10px}
+.sub{color:var(--soft);font-size:16px;max-width:60ch;margin-bottom:36px}
+
+/* sources */
+.src-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.src-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.src-chip{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;color:var(--cream);font-family:'JetBrains Mono',monospace;font-weight:700;margin-bottom:12px}
+.cL{background:var(--soft)}.cP{background:var(--greend)}.cS{background:var(--amber)}.cI{background:var(--ink)}
+.src-card h3{font-family:'Fraunces',serif;font-size:17px;margin-bottom:6px}
+.src-card p{font-size:13.5px;color:var(--soft)}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
+.price.featured{border:2px solid var(--greend);position:relative}
+.badge{position:absolute;top:-11px;left:24px;background:var(--greend);color:var(--cream);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;padding:4px 10px;border-radius:6px}
+.price h3{font-family:'Fraunces',serif;font-size:20px}
+.price .for{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:var(--soft);text-transform:uppercase;margin:4px 0 14px}
+.amount{font-family:'Fraunces',serif;font-weight:700;font-size:44px;margin-bottom:14px}
+.amount small{font-size:15px;color:var(--soft);font-family:'Inter',sans-serif;font-weight:500}
+.price ul{list-style:none;margin-bottom:22px;flex:1}
+.price li{font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.price li:last-child{border:none}
+.price li::before{content:"— ";color:var(--green);font-weight:700}
+
+/* request form */
+.req{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.req-copy p{color:var(--soft);font-size:15.5px;margin-bottom:14px}
+.field{margin-bottom:14px}
+label{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-family:'Inter',sans-serif;font-size:15px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--green);border-color:var(--green)}
+.req-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.form-note{font-size:12px;color:var(--soft);margin-top:12px}
+#req-status{margin-top:12px;font-size:14px;color:var(--greend);font-weight:600;min-height:20px}
+
+/* manifesto */
+.manifesto{background:var(--ink);color:var(--cream);border-radius:20px;padding:44px 40px}
+.manifesto h2{color:var(--cream)}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.rule b{color:var(--green);font-family:'Fraunces',serif;font-size:17px;display:block;margin-bottom:6px}
+.rule p{font-size:13.5px;opacity:.85}
+
+footer{border-top:2px solid var(--ink);padding:30px 0 44px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--soft)}
+footer .mono{font-size:11px;letter-spacing:.12em}
+
+@media(max-width:840px){
+  .hero{grid-template-columns:1fr;padding-top:44px}
+  .src-grid{grid-template-columns:repeat(2,1fr)}
+  .price-grid,.req,.rules{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <div class="logo">THE RENTER'S CENSUS <span>·</span> BY LEONE LEARNS</div>
+  <div class="nav-links">
+    <a href="#how">How it works</a><a href="#reports">Reports</a><a href="#request">Request</a><a href="#trust">Why trust us</a>
+    <a class="btn green" href="#reports">Get a report</a>
+  </div>
+</div></nav>
+
+<header class="hero wrap">
+  <div>
+    <div class="eyebrow">The inspection layer for renting</div>
+    <h1>Home inspections exist for buyers. We built them for renters.</h1>
+    <p>Graded report cards on buildings and property managers — public records, verified tenant surveys, and hands-on inspection, with a receipt behind every line. Know the repair speed, the fee traps, and the 10pm noise before you sign.</p>
+    <div class="hero-ctas">
+      <a class="btn green" href="#reports">Get a report</a>
+      <a class="btn ghost" href="#sample">See a sample</a>
+    </div>
+  </div>
+  <div class="score-card" id="sample">
+    <div class="sc-label">SAMPLE · A SINGLE-FAMILY HOME IN SANTA MONICA 90404</div>
+    <div class="sc-q">Would you live here for 30 years?</div>
+    <div class="sc-num">6<small>/10 · provisional</small></div>
+    <div class="sc-grades">
+      <div class="sc-g"><b class="gc">B-</b><span>MONEY</span></div>
+      <div class="sc-g"><b class="gc">C+</b><span>MANAGER</span></div>
+      <div class="sc-g"><b class="ga">B+</b><span>SERVICES</span></div>
+      <div class="sc-g"><b>TBD</b><span>UNIT</span></div>
+      <div class="sc-g"><b>TBD</b><span>STREET</span></div>
+    </div>
+    <div class="sc-note">Headline finding: the same rent costs $2.49 by eCheck or $149.50 by card in the manager's own portal — a $1,764/yr trap with no warning at checkout.</div>
+  </div>
+</header>
+
+<section id="how" class="alt"><div class="wrap">
+  <h2>Every line tells you where it came from</h2>
+  <p class="sub">Listings are written by the seller. We grade against three other sources — and tag every single line so you can see which is which.</p>
+  <div class="src-grid">
+    <div class="src-card"><span class="src-chip cL">L</span><h3>Listing claims</h3><p>What the landlord says. We record it — then we test it.</p></div>
+    <div class="src-card"><span class="src-chip cP">P</span><h3>Public record</h3><p>Rent board caps, code complaints, evictions, licenses, police data. Free, official, checkable.</p></div>
+    <div class="src-card"><span class="src-chip cS">S</span><h3>Verified tenants</h3><p>Anonymous surveys from people who prove they actually live there. No category grades below five responses.</p></div>
+    <div class="src-card"><span class="src-chip cI">I</span><h3>Inspected on site</h3><p>Water pressure, locks, cell signal, the freezer, the block at 10pm — tested with our own hands.</p></div>
+  </div>
+</div></section>
+
+<section id="reports"><div class="wrap">
+  <h2>Get a report before you sign</h2>
+  <p class="sub">A lease is a $30,000–60,000 commitment made after a 20-minute tour. Spend $29 first.</p>
+  <div class="price-grid">
+    <div class="price">
+      <h3>Finalist Check</h3><div class="for">Deciding between two places</div>
+      <div class="amount">$29<small> / building</small></div>
+      <ul><li>Full public-records pull</li><li>Rent-increase legality check</li><li>Manager track record + license</li><li>48-hour turnaround</li></ul>
+      <a class="btn ghost" href="#request">Order a Finalist Check</a>
+    </div>
+    <div class="price featured">
+      <span class="badge">MOST POPULAR</span>
+      <h3>Full Report Card</h3><div class="for">The complete census</div>
+      <div class="amount">$79<small> / building</small></div>
+      <ul><li>Everything in Finalist Check</li><li>Tenant survey attempt (verified only)</li><li>On-site street + building inspection</li><li>Stay Score + all eight graded categories</li></ul>
+      <a class="btn green" href="#request">Order a Full Report</a>
+    </div>
+    <div class="price">
+      <h3>Parent Bundle</h3><div class="for">Your kid is moving to LA</div>
+      <div class="amount">$149<small> / move</small></div>
+      <ul><li>Finalist Checks on up to 3 buildings</li><li>Neighborhood safety brief</li><li>Rental-scam screen on every listing</li><li>One call to walk you through it</li></ul>
+      <a class="btn ghost" href="#request">Order the Bundle</a>
+    </div>
+  </div>
+</div></section>
+
+<section id="request" class="alt"><div class="wrap req">
+  <div class="req-copy">
+    <h2>Request an inspection</h2>
+    <p>Tell us the address and what you're deciding. We confirm scope and timing by email before anything is charged — and if we can't get you real signal on a building, we say so instead of padding a report.</p>
+    <p>Currently serving the LA Westside: Santa Monica, Venice, Mar Vista, Culver City, West LA, Marina del Rey, and neighbors.</p>
+    <p class="mono" style="font-size:11px;color:var(--soft)">TYPICAL TURNAROUND: FINALIST 48 HRS · FULL REPORT 7–10 DAYS</p>
+  </div>
+  <div class="req-box">
+    <div class="field"><label for="f-name">Your name</label><input id="f-name" type="text" placeholder="First name is fine"></div>
+    <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" placeholder="you@example.com"></div>
+    <div class="field"><label for="f-addr">Property address</label><input id="f-addr" type="text" placeholder="Street address, city"></div>
+    <div class="field"><label for="f-prod">What do you need?</label>
+      <select id="f-prod"><option>Finalist Check — $29</option><option selected>Full Report Card — $79</option><option>Parent Bundle — $149</option><option>Not sure yet — advise me</option></select></div>
+    <div class="field"><label for="f-note">Anything we should know?</label><textarea id="f-note" rows="3" placeholder="Lease deadline, what you're worried about, tour date…"></textarea></div>
+    <button class="btn green" id="f-send" style="width:100%">Send request</button>
+    <div id="req-status" role="status"></div>
+    <div class="form-note">Opens a pre-filled email — nothing is charged until we confirm scope with you.</div>
+  </div>
+</div></section>
+
+<section id="trust"><div class="wrap">
+  <div class="manifesto">
+    <div class="eyebrow" style="color:var(--green)">THE RULES THAT NEVER BEND</div>
+    <h2>Paid for by renters. Never by landlords.</h2>
+    <div class="rules">
+      <div class="rule"><b>No landlord money near grades</b><p>Landlords and managers cannot pay us — not for reports, not for placement, not for better grades. Our only customer is you.</p></div>
+      <div class="rule"><b>Every claim has a receipt</b><p>Facts publish with documentation and sample sizes. Grades stay "TBD" until five verified tenants weigh in. Opinion is labeled as opinion.</p></div>
+      <div class="rule"><b>Right of response</b><p>Every graded manager sees our findings before publication and gets five business days to reply. Their reply runs with the report.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;width:100%">
+  <div><span class="mono">THE RENTER'S CENSUS © 2026 · A LEONE LEARNS PRODUCTION</span><br>Decision-support research, not legal or financial advice.</div>
+  <div class="mono">HELLO@THERENTERSCENSUS.COM</div>
+</div></footer>
+
+<script>
+document.getElementById('f-send').addEventListener('click', () => {
+  const v = id => document.getElementById(id).value.trim();
+  const name=v('f-name'), email=v('f-email'), addr=v('f-addr'),
+        prod=document.getElementById('f-prod').value, note=v('f-note');
+  const status=document.getElementById('req-status');
+  if(!addr){ status.style.color='var(--red)'; status.textContent='Add the property address so we know what to inspect.'; return; }
+  const body=encodeURIComponent(
+`New inspection request
+
+Name: ${name||'—'}
+Email: ${email||'—'}
+Property: ${addr}
+Product: ${prod}
+Notes: ${note||'—'}`);
+  window.location.href=`mailto:hello@therenterscensus.com?subject=${encodeURIComponent('Inspection request: '+addr)}&body=${body}`;
+  status.style.color='var(--greend)';
+  status.textContent='Opening your email app — hit send and we\u2019ll confirm scope within one business day.';
+});
+</script>
+</body>
+</html>
